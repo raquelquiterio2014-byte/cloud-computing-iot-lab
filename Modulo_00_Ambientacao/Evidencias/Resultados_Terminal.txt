@@ -1,0 +1,9 @@
+Registro textual dos resultados informados na prática (não é captura integral do terminal).
+E01: acesso confirmado.
+E02: /home/raquelquiterio2014
+E03: 15 entradas, incluindo . e ..
+E04: Python 3.12.3
+E05: Docker version 29.10.1, build c48360f
+E06: git version 2.43.0
+E07: nome e e-mail confirmados pela aluna; e-mail omitido.
+Capturas originais não anexadas.
