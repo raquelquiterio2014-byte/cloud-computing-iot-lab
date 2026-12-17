@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.txt
+!requirements.txt
+.vscode/
+.idea/
+.pytest_cache/
