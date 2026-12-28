@@ -1,0 +1,14 @@
+.venv
+venv
+__pycache__
+.pytest_cache
+*.pyc
+.git
+.gitignore
+.env
+.env.*
+*.pem
+*.key
+*.log
+evidencias_2978
+test_pipeline.py
