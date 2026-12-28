@@ -93,7 +93,7 @@ def eventos():
 def validacao():
     evento = request.get_json(silent=True)
     if not validar_evento(evento):
-        return jsonify({"aluno_id": "2978", "erro": "evento invalido"}), 400
+        return jsonify({"aluno_id": "2978", "erro": "evento invalido"}), 422
     return jsonify({"aluno_id": "2978", "event_id": evento["event_id"],
                     "status": "valido"}), 200
 
