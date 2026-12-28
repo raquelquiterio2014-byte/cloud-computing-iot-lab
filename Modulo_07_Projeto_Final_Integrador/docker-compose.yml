@@ -1,0 +1,46 @@
+name: iot-final-2978
+x-app: &app
+  image: iot-final-2978:1.0.0
+  build: .
+  environment:
+    DATABASE_PATH: /data/telemetria_2978.db
+    RABBITMQ_HOST: rabbitmq
+    RABBITMQ_USER: lab2978
+    RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Run bash executar_lab.sh}
+    EVENTS_FILE: /data/simulacao_2978.txt
+  volumes:
+    - lab_data:/data
+services:
+  rabbitmq:
+    image: rabbitmq:4.2-management
+    hostname: rabbitmq-final-2978
+    environment:
+      RABBITMQ_DEFAULT_USER: lab2978
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Run bash executar_lab.sh}
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - broker_data:/var/lib/rabbitmq
+  api:
+    <<: *app
+    command: ["sh", "-c", "python banco.py && exec gunicorn --workers 1 --threads 2 --bind 0.0.0.0:8080 app:app"]
+    ports:
+      - "127.0.0.1:8298:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  pipeline:
+    <<: *app
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    command: ["python", "consumidor.py"]
+    profiles: ["lab"]
+volumes:
+  lab_data:
+  broker_data:

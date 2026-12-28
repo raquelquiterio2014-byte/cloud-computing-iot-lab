@@ -17,3 +17,33 @@ jobs:
         run: pip install -r requirements.txt pytest
       - name: Executar testes automatizados
         run: pytest -v
+  validar-projeto-final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Modulo_07_Projeto_Final_Integrador
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: Modulo_07_Projeto_Final_Integrador/requirements*.txt
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+      - name: Testes unitarios e contrato HTTP 2978
+        run: |
+          mkdir -p evidencias_2978
+          set -o pipefail
+          python -m pytest -v test_pipeline.py test_core.py 2>&1 | tee evidencias_2978/testes_ci_2978.txt
+      - name: Integracao Docker Compose 2978
+        run: bash executar_lab.sh
+      - name: Preservar evidencias originais 2978
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-projeto-final-2978
+          path: Modulo_07_Projeto_Final_Integrador/evidencias_2978/
+          if-no-files-found: warn
+          retention-days: 14

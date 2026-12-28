@@ -1,0 +1,13 @@
+.venv
+venv
+__pycache__
+.pytest_cache
+*.pyc
+.git
+.env
+.env.*
+*.pem
+*.key
+evidencias_2978
+test_pipeline.py
+test_core.py
