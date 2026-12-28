@@ -12,10 +12,10 @@ script isolates each execution in a separate Compose project, exports its databa
 logs, and removes only its own demonstration containers and volumes afterwards.
 
 The public Render deployment is a **read-only snapshot API** built with the actual
-processed SQLite database in the image. The initial repository database is the verified
-Lab 4.6 snapshot (five real execution records from simulated telemetry). After the final
-integration run, replace it with the exported final-run snapshot, then redeploy and
-compare both summaries. The free Render instance is not a persistent broker or a
+processed SQLite database in the image. The repository database is the verified final-run snapshot exported by GitHub Actions
+run 52338635804 (commit 85c84dc64cbd6b7d2e115e4e7cf4770871006448), with five
+unique simulated events. The original Lab 4.6 database remains unchanged in its own
+module. Redeploy and compare the public JSON to the integration-run summary. The free Render instance is not a persistent broker or a
 continuous cloud ingestion service. This distinction must be stated in the report.
 
 The API is stateless: no client-session state; shared data comes from SQLite. POST
@@ -75,8 +75,7 @@ All responses carry X-Student-ID: 2978.
 Render Web Service, Docker runtime, branch main, root directory
 Modulo_07_Projeto_Final_Integrador, Dockerfile ./Dockerfile, /health health check.
 Select the free instance if available. The application binds PORT on 0.0.0.0
-with an unprivileged user. The initial dataset is the previous snapshot until the
-final execution exports a new one. Keep the Lab 4.6 service separate unless
+with an unprivileged user. The bundled dataset is the verified final integration snapshot from run 52338635804. Keep the Lab 4.6 service separate unless
 explicitly choosing to reuse it. Do not send broker credentials to Render.
 For assessment, save the unmodified public response with curl and record the real URL.
 Free-tier inactivity and usage limits apply; verify current provider terms before
